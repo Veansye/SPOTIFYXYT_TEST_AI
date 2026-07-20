@@ -1,0 +1,1521 @@
+/* ==========================================================
+   NEXUS FLIKS
+   STYLE.CSS
+   PART 1/4
+========================================================== */
+
+:root{
+    --bg:#090b10;
+    --bg2:#141a24;
+
+    --glass:rgba(255,255,255,.08);
+    --glass-hover:rgba(255,255,255,.14);
+    --border:rgba(255,255,255,.15);
+
+    --text:#ffffff;
+    --muted:#bfc5cf;
+
+    --accent:#4cc2ff;
+    --accent2:#8b5cf6;
+
+    --radius:22px;
+
+    --shadow:
+        0 20px 60px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.10);
+
+    --transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI Variable","Segoe UI",sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at top left,#16385c 0%,transparent 35%),
+        radial-gradient(circle at top right,#3d2467 0%,transparent 35%),
+        linear-gradient(135deg,#090b10,#111824,#090b10);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:-250px;
+
+    background:
+    radial-gradient(circle,#4cc2ff55 0%,transparent 30%),
+    radial-gradient(circle at right,#8b5cf655 0%,transparent 30%);
+
+    filter:blur(120px);
+
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:linear-gradient(rgba(255,255,255,.03),transparent);
+
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#090b10;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#444b59;
+    border-radius:50px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--accent);
+}
+
+/* ===========================
+   GLOBAL
+=========================== */
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+img{
+    display:block;
+    max-width:100%;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    outline:none;
+    font-family:inherit;
+    transition:var(--transition);
+}
+
+input{
+    font-family:inherit;
+}
+
+::selection{
+    background:var(--accent);
+}
+
+/* ===========================
+   APP
+=========================== */
+
+.app-layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Acrylic Noise */
+
+.app-layout::before{
+
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:.05;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+
+}
+
+/* Glass Utility */
+
+.glass{
+    background:var(--glass);
+    backdrop-filter:blur(40px);
+    -webkit-backdrop-filter:blur(40px);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+/* ==========================================================
+   NEXUS FLIKS
+   STYLE.CSS
+   PART 2/4
+   SIDEBAR + TOPBAR
+========================================================== */
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+    position:fixed;
+    left:20px;
+    top:20px;
+    bottom:20px;
+
+    width:280px;
+
+    padding:28px 20px;
+
+    overflow-y:auto;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(45px);
+    -webkit-backdrop-filter:blur(45px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.45),
+    inset 0 1px rgba(255,255,255,.12);
+
+    z-index:100;
+}
+
+.sidebar::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    border-radius:inherit;
+
+    background:linear-gradient(
+    rgba(255,255,255,.10),
+    transparent 35%
+    );
+
+    pointer-events:none;
+
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin-bottom:45px;
+
+    padding:8px 10px;
+
+}
+
+.logo-icon{
+
+    font-size:38px;
+    color:var(--accent);
+
+    filter:drop-shadow(0 0 18px rgba(76,194,255,.6));
+
+}
+
+.logo-text{
+
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:.5px;
+
+}
+
+/* ===========================
+   MENU
+=========================== */
+
+.menu{
+
+    list-style:none;
+
+}
+
+.menu li{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:15px 18px;
+
+    margin-bottom:10px;
+
+    border-radius:16px;
+
+    font-size:18px;
+    font-weight:500;
+
+    transition:var(--transition);
+
+}
+
+.menu li:hover{
+
+    background:rgba(255,255,255,.08);
+
+    transform:translateX(6px);
+
+}
+
+.menu .active{
+
+    background:linear-gradient(
+    135deg,
+    rgba(76,194,255,.28),
+    rgba(139,92,246,.30)
+    );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 10px 35px rgba(76,194,255,.25);
+
+}
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+
+.main-content{
+
+    width:calc(100% - 320px);
+
+    margin-left:320px;
+
+    padding:22px 35px 60px;
+
+}
+
+/* ===========================
+   TOP BAR
+=========================== */
+
+.topbar{
+
+    position:sticky;
+
+    top:20px;
+
+    z-index:50;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:25px;
+
+    margin-bottom:40px;
+
+    padding:18px 24px;
+
+    border-radius:26px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(40px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.35),
+    inset 0 1px rgba(255,255,255,.10);
+
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box{
+
+    flex:1;
+
+    height:58px;
+
+    padding:0 24px;
+
+    border:none;
+    outline:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+    font-size:18px;
+
+    transition:var(--transition);
+
+}
+
+.search-box::placeholder{
+
+    color:#c8c8c8;
+
+}
+
+.search-box:focus{
+
+    border-color:var(--accent);
+
+    background:rgba(255,255,255,.12);
+
+    box-shadow:
+    0 0 0 4px rgba(76,194,255,.18);
+
+}
+
+/* ===========================
+   PROFILE
+=========================== */
+
+.profile-section{
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    font-weight:700;
+
+}
+
+.icon-btn{
+
+    width:54px;
+    height:54px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:16px;
+
+    font-size:20px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+}
+
+.icon-btn:hover{
+
+    transform:translateY(-3px);
+
+    background:rgba(255,255,255,.16);
+
+}
+
+.avatar{
+
+    width:58px;
+    height:58px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.25);
+
+    transition:var(--transition);
+
+}
+
+.avatar:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 25px rgba(76,194,255,.35);
+
+}
+
+/* ==========================================================
+   NEXUS FLIKS
+   STYLE.CSS
+   PART 3/4
+   HERO + SPOTIFY + VIDEO GRID
+========================================================== */
+
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:65px;
+
+    margin-bottom:35px;
+
+    border-radius:30px;
+
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(76,194,255,.22),
+    rgba(139,92,246,.22)
+    );
+
+
+    backdrop-filter:blur(45px);
+
+    -webkit-backdrop-filter:blur(45px);
+
+
+    border:1px solid rgba(255,255,255,.15);
+
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.35);
+
+}
+
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+
+    background:
+    radial-gradient(
+    circle at top right,
+    rgba(255,255,255,.18),
+    transparent 45%
+    );
+
+}
+
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    right:-120px;
+    bottom:-120px;
+
+    background:var(--accent);
+
+    opacity:.18;
+
+    filter:blur(100px);
+
+}
+
+
+.hero h1{
+
+    position:relative;
+
+    font-size:clamp(38px,5vw,60px);
+
+    line-height:1.1;
+
+    margin-bottom:18px;
+
+    font-weight:800;
+
+}
+
+
+.hero p{
+
+    position:relative;
+
+    max-width:700px;
+
+    color:#d8dce5;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ===========================
+   EXPLORE BUTTON
+=========================== */
+
+.explore-btn{
+
+    position:relative;
+
+    padding:16px 36px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+    );
+
+
+    box-shadow:
+    0 15px 40px rgba(76,194,255,.35);
+
+}
+
+
+.explore-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 25px 60px rgba(76,194,255,.5);
+
+}
+
+
+/* ===========================
+   CATEGORIES
+=========================== */
+
+.categories{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-bottom:35px;
+
+}
+
+
+.categories button{
+
+    padding:12px 24px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-weight:600;
+
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.14);
+
+}
+
+
+.categories button:hover{
+
+    background:rgba(76,194,255,.25);
+
+    border-color:rgba(76,194,255,.5);
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ===========================
+   SPOTIFY PANEL FIXED
+=========================== */
+
+.spotify-panel{
+
+    display:grid;
+
+    grid-template-columns:1fr 1.25fr;
+
+    align-items:center;
+
+    gap:30px;
+
+
+    padding:30px;
+
+    margin-bottom:45px;
+
+
+    border-radius:28px;
+
+
+    background:
+    rgba(255,255,255,.07);
+
+
+    backdrop-filter:blur(40px);
+
+    -webkit-backdrop-filter:blur(40px);
+
+
+    border:1px solid rgba(255,255,255,.14);
+
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.3);
+
+}
+
+
+.spotify-title h2{
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+
+.spotify-title p{
+
+    color:var(--muted);
+
+    font-size:16px;
+
+}
+
+
+.spotify-box{
+
+    width:100%;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35);
+
+}
+
+
+.spotify-box iframe{
+
+    display:block;
+
+    width:100%;
+
+    height:352px;
+
+    border:none;
+
+}
+
+
+/* ===========================
+   VIDEO GRID
+=========================== */
+
+.video-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(300px,1fr));
+
+
+    gap:28px;
+
+}
+
+
+/* ===========================
+   VIDEO CARD
+=========================== */
+
+.video-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:24px;
+
+
+    background:
+    rgba(255,255,255,.07);
+
+
+    border:1px solid rgba(255,255,255,.13);
+
+
+    backdrop-filter:blur(35px);
+
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+
+
+    transition:.35s ease;
+
+}
+
+
+.video-card:hover{
+
+    transform:translateY(-8px);
+
+
+    background:
+    rgba(255,255,255,.13);
+
+
+    border-color:
+    rgba(76,194,255,.35);
+
+
+    box-shadow:
+    0 35px 80px rgba(0,0,0,.45);
+
+}
+
+
+/* ===========================
+   THUMBNAIL
+=========================== */
+
+.thumbnail{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.video-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    transition:.5s ease;
+
+}
+
+
+.video-card:hover img{
+
+    transform:scale(1.08);
+
+    filter:
+    brightness(1.15)
+    saturate(1.2);
+
+}
+
+
+.thumbnail::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:100px;
+
+
+    background:
+    linear-gradient(
+    transparent,
+    rgba(0,0,0,.65)
+    );
+
+}
+
+
+/* ===========================
+   PLAY BUTTON
+=========================== */
+
+.video-card::after{
+
+    content:"▶";
+
+
+    position:absolute;
+
+    top:75px;
+
+    left:50%;
+
+
+    transform:
+    translateX(-50%)
+    scale(.5);
+
+
+    width:70px;
+
+    height:70px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    border-radius:50%;
+
+
+    color:white;
+
+    font-size:26px;
+
+
+    opacity:0;
+
+
+    background:
+    rgba(255,255,255,.15);
+
+
+    border:
+    1px solid rgba(255,255,255,.25);
+
+
+    backdrop-filter:blur(20px);
+
+
+    transition:.35s ease;
+
+}
+
+
+.video-card:hover::after{
+
+    opacity:1;
+
+    transform:
+    translateX(-50%)
+    scale(1);
+
+}
+
+
+/* ===========================
+   VIDEO INFO
+=========================== */
+
+.video-info{
+
+    padding:20px;
+
+}
+
+
+.video-info h3{
+
+    font-size:18px;
+
+    line-height:1.4;
+
+    margin-bottom:10px;
+
+}
+
+
+.video-info p{
+
+    color:var(--muted);
+
+    margin-bottom:8px;
+
+}
+
+
+.video-info span{
+
+    color:#969dab;
+
+    font-size:14px;
+
+}
+
+
+.video-card-link{
+
+    display:block;
+
+    color:inherit;
+
+}
+
+/* ==========================================================
+   NEXUS FLIKS
+   STYLE.CSS
+   PART 4/4
+   ANIMATIONS + RESPONSIVE
+========================================================== */
+
+
+/* ===========================
+   REVEAL ANIMATION
+=========================== */
+
+@keyframes reveal{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(25px)
+        scale(.97);
+
+        filter:blur(12px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+
+
+
+.sidebar,
+.topbar,
+.hero,
+.spotify-panel{
+
+    animation:
+    reveal .7s cubic-bezier(.2,.8,.2,1);
+
+}
+
+
+/* ===========================
+   VIDEO CARD ANIMATION
+=========================== */
+
+.video-card{
+
+    opacity:0;
+
+    animation:
+    cardShow .6s ease forwards;
+
+}
+
+
+
+@keyframes cardShow{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+/* Card Delay */
+
+.video-card:nth-child(1){
+    animation-delay:.05s;
+}
+
+.video-card:nth-child(2){
+    animation-delay:.10s;
+}
+
+.video-card:nth-child(3){
+    animation-delay:.15s;
+}
+
+.video-card:nth-child(4){
+    animation-delay:.20s;
+}
+
+.video-card:nth-child(5){
+    animation-delay:.25s;
+}
+
+.video-card:nth-child(6){
+    animation-delay:.30s;
+}
+
+.video-card:nth-child(7){
+    animation-delay:.35s;
+}
+
+.video-card:nth-child(8){
+    animation-delay:.40s;
+}
+
+.video-card:nth-child(9){
+    animation-delay:.45s;
+}
+
+.video-card:nth-child(10){
+    animation-delay:.50s;
+}
+
+
+
+/* ===========================
+   LOGO GLOW
+=========================== */
+
+
+.logo-icon{
+
+    animation:
+    glow 3s infinite;
+
+}
+
+
+
+@keyframes glow{
+
+    0%,100%{
+
+        filter:
+        drop-shadow(
+        0 0 10px
+        rgba(76,194,255,.5)
+        );
+
+    }
+
+
+    50%{
+
+        filter:
+        drop-shadow(
+        0 0 30px
+        rgba(76,194,255,.9)
+        );
+
+    }
+
+}
+
+
+
+/* ===========================
+   HERO FLOAT
+=========================== */
+
+.hero{
+
+    animation:
+    reveal .7s ease,
+    floating 8s ease-in-out infinite;
+
+}
+
+
+
+@keyframes floating{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+
+    50%{
+
+        transform:translateY(-7px);
+
+    }
+
+}
+
+
+/* ===========================
+   TABLET
+=========================== */
+
+
+@media(max-width:1200px){
+
+
+    .sidebar{
+
+        width:240px;
+
+    }
+
+
+    .main-content{
+
+        margin-left:280px;
+
+        width:
+        calc(100% - 280px);
+
+        padding:25px;
+
+    }
+
+
+    .hero{
+
+        padding:50px;
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   SMALL TABLET
+=========================== */
+
+
+@media(max-width:900px){
+
+
+    .sidebar{
+
+        display:none;
+
+    }
+
+
+
+    .main-content{
+
+        width:100%;
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        top:10px;
+
+    }
+
+
+
+    .search-box{
+
+        width:100%;
+
+    }
+
+
+
+    .profile-section{
+
+        justify-content:flex-end;
+
+    }
+
+
+
+    .hero{
+
+        padding:45px 30px;
+
+    }
+
+
+
+    .spotify-panel{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    .spotify-box iframe{
+
+        height:352px;
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   MOBILE
+=========================== */
+
+
+@media(max-width:600px){
+
+
+    .main-content{
+
+        padding:15px;
+
+    }
+
+
+
+    .topbar{
+
+        padding:15px;
+
+        border-radius:20px;
+
+    }
+
+
+
+    .profile-section span{
+
+        display:none;
+
+    }
+
+
+
+    .hero{
+
+        padding:35px 22px;
+
+        border-radius:22px;
+
+    }
+
+
+
+    .hero h1{
+
+        font-size:32px;
+
+    }
+
+
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+
+
+    .categories{
+
+        overflow-x:auto;
+
+        flex-wrap:nowrap;
+
+        padding-bottom:10px;
+
+    }
+
+
+
+    .categories button{
+
+        white-space:nowrap;
+
+    }
+
+
+
+    .spotify-panel{
+
+        padding:20px;
+
+    }
+
+
+
+    .spotify-box iframe{
+
+        height:352px;
+
+    }
+
+
+
+    .video-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    .video-card img{
+
+        height:190px;
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   TOUCH DEVICES
+=========================== */
+
+
+@media(hover:none){
+
+
+    .video-card:hover{
+
+        transform:none;
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   REDUCE MOTION
+=========================== */
+
+
+@media(prefers-reduced-motion:reduce){
+
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   FINAL ISOLATION
+=========================== */
+
+
+.sidebar,
+.topbar,
+.hero,
+.spotify-panel,
+.video-card{
+
+    isolation:isolate;
+
+}
+
+
+/* ===========================
+   END STYLE.CSS
+   NEXUS FLIKS COMPLETE
+=========================== */
